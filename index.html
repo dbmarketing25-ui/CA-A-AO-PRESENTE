@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa do tesouro</title>
+<meta name="claude:search" content="Caça ao tesouro em português para jogar no celular dentro de casa, com Gandalf como guardião. O jogador responde a uma pergunta sobre a Terra-média, lê uma charada, encontra o bilhete escondido, digita a palavra secreta e vê o caminho avançar num mapa ilustrado até o X. Visual de mapa antigo, com navio pirata, montanha e mar. Também: treasure hunt, gincana, scavenger hunt.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Pirata+One&display=swap">
+<style>
+:root{color-scheme:light;--mar:#0d4a52;--fundo:#07303a;--papel:#efd9a3;--papel2:#dfc07d;--tinta:#2b1a10;--lacre:#b3211b;--ouro:#f4b52e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fundo);color:var(--papel);font:500 18px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,.nome{font-family:"Pirata One",Alegreya,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+[hidden]{display:none!important}
+button,input{font:inherit;min-height:50px;border-radius:6px}
+button{cursor:pointer;border:0;padding:10px 22px;background:var(--lacre);color:#fff4d8;font-weight:700}
+button:hover{background:#961813}
+button.leve{background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:10px 4px;font-weight:500}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+
+#capa,#fim{min-height:100%;display:grid;position:relative;isolation:isolate;overflow:hidden}
+#capa>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#capa{align-content:space-between;justify-items:center;text-align:center;padding:clamp(24px,6vh,64px) 24px clamp(20px,4vh,44px)}
+#capa h1{font-size:clamp(48px,14vw,84px);color:#fff0c4}
+#capa .txt{max-width:25em;margin-top:10px;color:#fff0c4}
+#capa .pe{display:grid;gap:14px;justify-items:center;max-width:25em}
+
+#jogo{max-width:1120px;margin:auto;padding:20px 16px 40px;display:grid;gap:22px}
+#papel{background:var(--papel);color:var(--tinta);padding:26px 22px 20px;border-radius:3px;box-shadow:0 10px 0 #04222a;scroll-margin-top:16px}
+#papel .passo{display:flex;gap:9px;margin-bottom:16px;align-items:center}
+.passo i{width:15px;height:15px;border-radius:50%;border:2px solid var(--tinta)}
+.passo i.ok{background:var(--lacre);border-color:var(--lacre)}
+.passo i.x{border:0;width:auto;height:auto;font:400 25px/1 "Pirata One",serif;color:var(--lacre)}
+#papel h2{font-size:36px}
+#charada{font-style:italic;font-size:20px;line-height:1.35;margin:14px 0 20px}
+#charada span{display:block;padding-left:1.2em;text-indent:-1.2em;margin-bottom:5px}
+.fala{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:18px}
+.fala svg{width:104px;height:104px;border-radius:50%;background:#1f6a6d;border:3px solid var(--tinta);display:block}
+.fala p{position:relative;background:#fff3d0;border-radius:8px;padding:10px 14px;line-height:1.3}
+.fala p::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right:12px solid #fff3d0}
+.fala b{display:block;font-size:15px;color:var(--lacre)}
+.fala strong{display:block;font:400 31px/1.05 "Pirata One",serif}
+.nao svg{background:#c8481b}.nao p{background:var(--tinta);color:#ffe9ae}.nao p::before{border-right-color:var(--tinta)}.nao b{color:var(--ouro)}
+.nao{animation:treme .45s}
+@keyframes treme{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+#opcoes{display:grid;gap:9px}
+#opcoes button{background:#fff3d0;color:var(--tinta);border:2px solid var(--tinta);text-align:left}
+#opcoes button:hover{background:var(--ouro)}
+#opcoes button:disabled{opacity:.45;text-decoration:line-through;cursor:default;background:none}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+label{grid-column:1/-1;font-size:17px}
+input{width:100%;border:2px solid var(--tinta);background:#fff3d0;color:var(--tinta);padding:8px 12px;text-transform:uppercase;font-weight:700}
+#msg{min-height:1.5em;margin-top:8px;color:#8d1510;font-weight:700}
+#dica{background:var(--papel2);padding:12px 14px;border-radius:4px;margin-top:4px}
+#mapa{scroll-margin-top:10px}
+#mapa svg{display:block;width:100%;max-width:560px;margin:auto;height:auto}
+#seguir{display:block;margin:14px auto 0;width:min(100%,420px)}
+.rodape{text-align:center;font-size:16px}
+@media(min-width:820px){#jogo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;padding-top:40px}#papel{position:sticky;top:40px;padding:36px}.rodape{grid-column:1/-1}}
+@media(max-width:360px){#charada{font-size:19px}}
+
+#fim{align-content:center;justify-items:center;text-align:center;gap:14px;padding:32px 20px;background:radial-gradient(circle at 50% 42%,#c8791d 0,#7a3310 38%,#2a120c 78%)}
+#fim svg{width:min(100%,480px);height:auto}
+#fim h2{font-size:clamp(44px,12vw,68px);color:#ffe9ae}
+#fim p{max-width:25em;color:#ffe9ae}
+
+.rota{fill:none;stroke:var(--lacre);stroke-width:4;stroke-dasharray:9 7;stroke-linecap:round;stroke-linejoin:round}
+.veu{fill:none;stroke:#fff;stroke-width:14;stroke-dasharray:1;stroke-dashoffset:0}
+.anda .veu{animation:anda 2.4s ease-in-out both}
+@keyframes anda{from{stroke-dashoffset:1}}
+@media(prefers-reduced-motion:reduce){.anda .veu,.nao{animation:none}}
+#mapa text{font-family:"Pirata One",Alegreya,serif;font-size:16px;fill:var(--tinta);text-anchor:middle}
+#mapa .agua{fill:#bfe0d6}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mago" viewBox="0 0 200 340" overflow="visible">
+    <!-- cajado -->
+    <circle class="luz" cx="172" cy="30" r="34" fill="#fff3c4" opacity=".22"/><circle class="luz" cx="172" cy="30" r="21" fill="#fff3c4" opacity=".4"/>
+    <path d="M170 340 172 62q-20-14-15-36 4-14 14-16-8 16-3 28M172 62q18-10 17-32-2-14-11-18" fill="none" stroke="#4a2c18" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="173" cy="30" r="9" fill="#fffbe6"/>
+    <!-- manto -->
+    <path d="M100 112Q52 122 40 190 28 260 18 340H164Q166 250 154 178 144 124 100 112z" fill="#8d9496"/>
+    <path d="M112 116Q144 126 154 178 166 250 164 340H112Q134 230 112 116z" fill="#656d72"/>
+    <path d="M58 340Q66 260 62 196M92 340Q96 290 94 246" fill="none" stroke="#656d72" stroke-width="4" stroke-linecap="round"/>
+    <!-- cabelo e rosto -->
+    <path d="M66 84Q50 130 58 168 72 160 78 120H122Q128 160 143 166 150 130 134 84z" fill="#c9ccc8"/>
+    <path d="M74 84H126Q130 112 118 128H82Q70 112 74 84z" fill="#e3b489"/>
+    <path d="M104 84H126Q130 112 118 128H106z" fill="#c99569"/>
+    <!-- barba -->
+    <path d="M71 106Q62 160 80 200 92 232 101 250 114 226 124 196 138 156 129 106 122 122 100 121 78 122 71 106z" fill="#eceae0"/>
+    <path d="M129 106Q138 156 124 196 114 226 101 250 116 180 110 121 124 120 129 106z" fill="#c9ccc8"/>
+    <path d="M88 140Q84 170 94 206M103 146Q104 176 102 214M116 142Q118 164 112 186" fill="none" stroke="#a9aeac" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M100 117Q84 112 70 134 88 136 100 124 112 136 131 134 116 112 100 117z" fill="#fbf9f0"/>
+    <path d="M96 94Q88 112 95 117 102 120 107 115 108 106 103 94z" fill="#d99f72"/>
+    <circle cx="87" cy="100" r="3.2" fill="#1d3b4a"/><circle cx="114" cy="100" r="3.2" fill="#1d3b4a"/>
+    <path d="M75 95Q84 86 95 95 86 92 75 95zM105 95Q116 86 127 95 116 92 105 95z" fill="#fbf9f0" stroke="#fbf9f0" stroke-width="3" stroke-linejoin="round"/>
+    <!-- chapéu -->
+    <path d="M56 80Q80 54 84 18 88-14 124-26 114-8 120 16 126 54 144 80z" fill="#747d83"/>
+    <path d="M124-26Q114-8 120 16 126 54 144 80H112Q116 20 104-14 112-22 124-26z" fill="#525a61"/>
+    <path d="M62 72Q100 86 139 72L144 82Q100 96 56 82z" fill="#3a4147"/>
+    <path d="M20 90Q60 70 100 76 142 70 182 86 144 100 100 95 58 102 20 90z" fill="#7f888e"/>
+    <path d="M100 95Q144 100 182 86 160 78 140 76 130 88 100 95z" fill="#5b646a"/>
+    <!-- braço -->
+    <path d="M128 142Q150 162 158 184L184 186Q188 214 160 226 128 214 116 178z" fill="#8d9496"/>
+    <path d="M160 226Q188 214 184 186L172 186Q176 206 146 219z" fill="#656d72"/>
+    <path d="M162 176Q174 168 183 177 186 188 178 193 164 194 160 187z" fill="#e3b489" stroke="#a8764d" stroke-width="1.5"/>
+  </symbol>
+</svg>
+
+<section id="capa">
+  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ceu" x2="0" y2="1"><stop stop-color="#0a2f45"/><stop offset=".55" stop-color="#1f7476"/><stop offset="1" stop-color="#e79a4a"/></linearGradient>
+      <linearGradient id="agua" x2="0" y2="1"><stop stop-color="#27797a"/><stop offset="1" stop-color="#062a35"/></linearGradient>
+    </defs>
+    <path fill="url(#ceu)" d="M-400 0H800V510H-400z"/>
+    <circle cx="292" cy="330" r="52" fill="#ffe3a0"/>
+    <path fill="#3f8583" d="M-400 510V452q90-50 170-20t140-30 120 26 130-24 130 30 150-34 120 40 240-20v90z"/>
+    <g transform="translate(100)">
+    <path fill="#17505a" d="M-60 512q70-24 104-96 26-62 58-108 10-15 21-3 20 28 34 62 34 86 122 145z"/>
+    <path fill="#0d3a45" d="M112 302q-4 60 14 96t0 114H279q-88-59-122-145-14-34-34-62-6-7-11-3z"/>
+    <path fill="#fff0c4" d="M112 302q-22 30-38 62l16-8 10 12 13-14 12 16 12-12 17 6q-14-34-31-59-6-7-11-3z"/>
+    <path fill="#ffb13b" d="M113 512v-20q0-14 12-14t12 14v20z"/>
+    </g>
+    <path fill="url(#agua)" d="M-400 508H800V900H-400z"/>
+    <g stroke="#ffd98c" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M262 524h62M274 538h40M250 552h30M300 552h34"/></g>
+    <!-- navio -->
+    <g transform="translate(308 566) scale(.78)">
+      <path fill="#06222b" d="M-78 34q-8-22-10-44l22 4q4 14 14 16H48l34-20q-2 30-22 52-60 14-130 0z"/>
+      <path stroke="#06222b" stroke-width="5" d="M-42 14V-104M8 14V-136M50 8V-88M58-4l48-26"/>
+      <path fill="#12171b" d="M-66-92q24 8 48 0 8 34-2 62-22-10-46 0 8-30 0-62zM-22-122q30 10 62 0 10 46-4 84-26-12-56 0 10-42-2-84zM32-78q20 6 40 0 6 28-4 52-16-8-34 0 6-26-2-52z"/>
+      <path fill="#2f3a3e" d="M24-120q9 0 16-2 10 46-4 84l-14-4q12-36 2-78zM-32-90q8 0 14-2 8 34-2 62l-12-3q8-28 0-57z"/>
+      <path fill="#b3211b" d="M8-136q14-8 30 0-12 6 0 13-16 5-30 0z"/>
+      <path fill="#ffb13b" d="M-80-6h9v9h-9zM-30 22h6v6h-6zM-8 23h6v6h-6zM14 22h6v6h-6zM36 20h6v6h-6z"/>
+    </g>
+    <path fill="#0b2c35" d="M-60 690Q-30 636 24 630 90 618 150 634 196 648 214 700z"/>
+    <path fill="#1c4a51" d="M-40 662Q-10 636 24 630 90 618 150 634 90 632 30 646-10 652-40 662z"/>
+    <use href="#mago" x="22" y="334" width="180" height="306"/>
+    <path fill="#0a3b47" d="M-400 612q50-18 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V900H-400z"/>
+    <path fill="#06262f" d="M-350 672q60-20 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V900H-400z"/>
+  </svg>
+  <div><h1>Mapa do tesouro</h1><p class="txt">Um tesouro com o seu nome está escondido nesta casa, e Gandalf guarda o caminho.</p></div>
+  <div class="pe">
+    <p class="txt">Responda às perguntas do mago, decifre as cinco charadas e procure os bilhetes com as palavras secretas.</p>
+    <button id="comecar">Falar com Gandalf</button>
+  </div>
+</section>
+
+<main id="jogo" hidden>
+  <section id="papel" aria-live="polite">
+    <div class="passo" id="passo"></div>
+    <div class="fala" id="fala"><svg viewBox="-4 -30 208 208" aria-hidden="true"><use href="#mago" width="200" height="340"/></svg><p><b>Gandalf</b><span id="diz"></span></p></div>
+    <div id="opcoes"></div>
+    <div id="enigma">
+    <h2 id="titulo" tabindex="-1"></h2>
+    <p id="charada"></p>
+    <form id="form" autocomplete="off">
+      <label for="palavra">Palavra secreta do bilhete</label>
+      <input id="palavra" name="palavra" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+      <button>Abrir</button>
+    </form>
+    <button id="achei" hidden>Encontrei o tesouro!</button>
+    <p id="msg" role="status"></p>
+    <p id="dica" hidden></p>
+    <button class="leve" id="verdica">Preciso de uma dica</button>
+    <button class="leve" id="pular" hidden>Não achei o bilhete, seguir mesmo assim</button>
+    </div>
+  </section>
+
+  <section id="mapa">
+    <svg viewBox="0 0 400 600" role="img" aria-label="Mapa ilustrado da casa com o caminho já percorrido">
+      <defs>
+        <filter id="mao" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+        <g id="arv"><path d="M0 4v7" stroke="#2b1a10" stroke-width="2"/><path d="M0-15Q13-3 9 5H-9Q-13-3 0-15z" fill="#5d8a4a" stroke="#2b1a10" stroke-width="1.3"/><path d="M0-15Q13-3 9 5H2Q5-5 0-15z" fill="#3d6636"/></g>
+        <g id="mon"><path d="M-17 10Q-7-5 0-15 8-3 18 10z" fill="#f7e8bf" stroke="#2b1a10" stroke-width="1.5"/><path d="M0-15Q8-3 18 10H4Q7-2 0-15z" fill="#a98a55"/></g>
+        <g id="onda"><path d="M-12 0q6-7 12 0t12 0" fill="none" stroke="#7fc0b8" stroke-width="2" stroke-linecap="round"/></g>
+      </defs>
+      <path fill="#0d4a52" d="M0 0h400v600H0z"/>
+      <g id="ondas"></g>
+      <g filter="url(#mao)">
+        <path d="M34 30Q120 14 200 28T368 32Q384 160 370 300T372 568Q280 586 200 572T30 570Q16 440 30 300T34 30z" fill="#072f38" transform="translate(5 8)"/>
+        <path d="M34 30Q120 14 200 28T368 32Q384 160 370 300T372 568Q280 586 200 572T30 570Q16 440 30 300T34 30z" fill="#efd9a3" stroke="#2b1a10" stroke-width="2.5"/>
+        <path d="M121 138H360V511H230V404H121z" fill="#e2c484"/>
+        <path d="M263 254h97v31h-97z" class="agua"/>
+        <path d="M121 138h109v46H121z" class="agua"/>
+        <path d="M46 562q90-22 150-12t158-14v28q-80 12-154 2T46 562z" fill="#a9bd6d"/>
+        <path d="M46 44q80-14 154-2t158 2v26q-90 14-160 4T46 80z" fill="#a9bd6d"/>
+        <!-- paredes, com as portas abertas -->
+        <path fill="none" stroke="#2b1a10" stroke-width="5" stroke-linecap="square" d="M208 138H121V404H207M121 184H206M232 138H360V511H230V404M121 285H230M230 138V260M230 320V404M263 404H360M263 404V338M263 316V254H360M263 285H360M230 254H233"/>
+      </g>
+      <use href="#arv" x="70" y="62"/><use href="#arv" x="100" y="56"/><use href="#arv" x="300" y="56"/><use href="#arv" x="330" y="62"/><use href="#arv" x="60" y="552"/><use href="#arv" x="312" y="552"/><use href="#arv" x="340" y="548"/>
+      <use href="#mon" x="284" y="172"/><use href="#mon" x="316" y="168"/><use href="#mon" x="300" y="180"/>
+      <!-- redemoinho -->
+      <path transform="translate(2 -1)" d="M141 152q-12 9 0 17 14 6 22-3 4-10-8-12-10 0-9 7 4 5 9 1" fill="none" stroke="#1e6c72" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- tentáculo no estreito -->
+      <path transform="translate(-10)" d="M57 262q-10-32 8-44 18-8 23 7 0 14-12 11-5-5 1-8-8-4-10 6 0 12 8 28z" fill="#1e6c72" stroke="#2b1a10" stroke-width="1.5"/>
+      <!-- navio no porto -->
+      <g transform="translate(80 505)"><path d="M-22 6q4 12 10 14h26q10-6 12-18-8 5-16 5h-20z" fill="#7a4524" stroke="#2b1a10" stroke-width="1.5"/><path d="M0 6V-28" stroke="#2b1a10" stroke-width="2"/><path d="M-13-24q14 5 27 0 4 14-1 25-13-6-26 0 5-12 0-25z" fill="#2b1a10"/></g>
+      <!-- torre do cartógrafo -->
+      <path d="M322 496v-34h-4v-10h6v5h5v-5h6v5h5v-5h6v10h-4v34z" fill="#c9a765" stroke="#2b1a10" stroke-width="1.6"/><path d="M329 496v-9q3-5 6 0v9z" fill="#2b1a10"/>
+      <!-- folhas douradas -->
+      <g fill="#d99a22" stroke="#2b1a10" stroke-width="1.2"><path d="M296 382q-15-9 0-26 15 17 0 26zM330 382q-15-9 0-26 15 17 0 26z"/><path d="M296 368v23M330 368v23"/></g>
+      <!-- rosa dos ventos -->
+      <g transform="translate(66 340)"><circle r="21" fill="none" stroke="#2b1a10" stroke-width="1.3"/><path d="M0-31 6-6 31 0 6 6 0 31-6 6-31 0-6-6z" fill="#f7e8bf" stroke="#2b1a10" stroke-width="1.3"/><path d="M0-31V0L6-6zM31 0H0L6 6zM0 31V0L-6 6zM-31 0H0L-6-6z" fill="#b3211b"/></g>
+      <g id="nomes"></g>
+      <g id="rotas"></g>
+    </svg>
+    <button id="seguir" hidden>Voltar a Gandalf</button>
+  </section>
+  <p class="rodape"><button class="leve" id="zerar">Recomeçar do início</button></p>
+</main>
+
+<section id="fim" hidden>
+  <svg viewBox="-96 -70 440 370" aria-hidden="true">
+    <defs><linearGradient id="mad" x2="0" y2="1"><stop stop-color="#a9602c"/><stop offset="1" stop-color="#5a2b14"/></linearGradient></defs>
+    <ellipse cx="130" cy="272" rx="212" ry="16" fill="#190a07"/>
+    <use href="#mago" x="-92" y="-42" width="185" height="314"/>
+    <path d="M78 140Q84 52 122 46H278Q316 52 322 140z" fill="#3a190d"/>
+    <path d="M78 140Q84 52 122 46H278Q316 52 322 140h-15Q300 68 272 62H128Q100 68 93 140z" fill="url(#mad)"/>
+    <g id="moedas"></g>
+    <path d="M72 164H328L316 270H84z" fill="url(#mad)"/>
+    <path d="M200 164H328L316 270H200z" fill="#2a120c" opacity=".25"/>
+    <path d="M76 198H324M80 234H320" stroke="#3a190d" stroke-width="3"/>
+    <path d="M66 158H334V176H66zM104 176h20l3 94h-18zM276 176h20l-5 94h-18z" fill="#d99a22"/>
+    <path d="M66 158H334V164H66z" fill="#ffe08a"/>
+    <path d="M178 166h44v36q-22 18-44 0z" fill="#f4b52e" stroke="#7a4524" stroke-width="3"/><path d="M200 178a6 6 0 0 1 3 11l3 10h-12l3-10a6 6 0 0 1 3-11z" fill="#2a120c"/>
+  </svg>
+  <h2>O tesouro é seu!</h2>
+  <p>Gandalf baixa o cajado e sorri: você respondeu às perguntas, atravessou o estreito e chegou ao fim do mapa. Pode abrir o seu presente.</p>
+  <button class="leve" id="rever">Ver o mapa completo</button>
+</section>
+
+<script>
+{
+/* ===== EDITE AQUI: perguntas do Gandalf (certa: 0, 1 ou 2), charadas, dicas e palavras dos bilhetes ===== */
+const PISTAS=[
+ {pergunta:'Alto lá, viajante! Só passa quem conhece a Terra-média. Quem levou o Um Anel até Mordor?',
+  opcoes:['Legolas','Frodo','Gimli'], certa:1,
+  bravo:'Muito bem. Todo hobbit sabe que não se viaja de barriga vazia.',
+  titulo:'A montanha gelada', palavra:'LEMBAS',
+  charada:'Toda jornada pede um bom farnel.\nProcure a montanha que nunca vê o céu:\npor dentro é inverno o ano inteiro,\ne nela mora o almoço do aventureiro.',
+  dica:'É o lugar mais frio da casa e fica na cozinha.'},
+ {pergunta:'Você voltou, e com lembas! Diga-me: que palavra abre as portas de Moria?',
+  opcoes:['Tesouro','Dragão','Amigo'], certa:2,
+  bravo:'Isso mesmo, amigo. Agora cuidado com as águas que giram.',
+  titulo:'O redemoinho', palavra:'KRAKEN',
+  charada:'Há um redemoinho preso numa caixa.\nEngole camisa, calça e faixa,\ngira e espuma feito mar bravio,\ne devolve tudo limpo, torcido e frio.',
+  dica:'Ele só trabalha com sabão. Procure na área de serviço.'},
+ {pergunta:'O Kraken não pegou você. Quantos membros tinha a Sociedade do Anel?',
+  opcoes:['Nove','Sete','Doze'], certa:0,
+  bravo:'Nove, contando este velho mago. Siga para o porto.',
+  titulo:'O porto', palavra:'BÚSSOLA',
+  charada:'Siga o estreito até encontrar o cais\nonde o navio de rodas descansa em paz.\nNão tem vela, nem remo, nem maré:\nquem desembarca ali segue a pé.',
+  dica:'É onde o carro fica guardado.'},
+ {pergunta:'A bússola aponta para o caminho certo. Que espada Bilbo deu a Frodo?',
+  opcoes:['Andúril','Ferroada','Glamdring'], certa:1,
+  bravo:'Ferroada! Ela brilha quando há orcs por perto. Suba à torre.',
+  titulo:'A torre do cartógrafo', palavra:'DRAGÃO',
+  charada:'Todo mapa nasce da mão de alguém,\ne esse alguém precisa dormir também.\nOnde repousa a cabeça e sonha,\nprocure embaixo da fronha.',
+  dica:'Vá ao quarto de quem fez este mapa e levante o travesseiro.'},
+ {pergunta:'O dragão dorme, e esta é a minha última pergunta. Onde o Um Anel foi destruído?',
+  opcoes:['Na Montanha da Perdição','No Condado','No Abismo de Helm'], certa:0,
+  bravo:'Você provou o seu valor. O tesouro está perto.',
+  titulo:'O X do mapa',
+  charada:'A jornada termina no grande salão,\nonde todos se juntam depois da missão.\nNão cave na areia nem olhe pro chão:\nnas prateleiras está o baú do capitão.',
+  dica:'Fica na sala: é a estante.'}
+];
+/* ===== fim da parte editável ===== */
+
+const LUGARES=[['Fangorn',200,66],['Redemoinho',164,131],['Condado',154,214],['Minas',296,212],['Tirith',296,228],['Moria',312,275],['Lothlórien',313,342],['Grande Salão',163,384],["Estreito",72,190],["do Kraken",72,206],['Portos Cinzentos',154,512],['Torre do',313,428],['Cartógrafo',313,444],['Campos de Rohan',200,558]];
+const ROTAS=['M205 535Q214 470 218 404T214 318Q222 300 240 298T226 272Q200 262 178 250','M178 250Q214 236 219 200T190 172','M190 172Q220 168 219 138T190 98Q118 84 109 130T109 300Q104 440 124 480','M124 480Q196 470 214 410T220 316Q234 296 246 318T246 400Q256 440 290 478','M290 478Q240 440 250 396T238 312Q218 300 176 330'];
+const FIMROTA=[[178,250],[190,172],[124,480],[290,478],[176,330]];
+const $=i=>document.getElementById(i), CH='mapa-tesouro-1';
+const limpa=s=>s.normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase();
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const novo=()=>({n:-1,porta:false,dica:false,erros:0});
+let e=novo();
+const vai=el=>el.scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'});
+const salva=()=>{try{localStorage.setItem(CH,JSON.stringify(e))}catch{}};
+
+$('nomes').innerHTML=LUGARES.map(([t,x,y])=>`<text x="${x}" y="${y}">${t}</text>`).join('');
+$('ondas').innerHTML=[[14,90],[390,130],[12,260],[388,330],[10,430],[390,480],[90,10],[290,12],[120,592],[300,592]].map(([x,y])=>`<use href="#onda" x="${x}" y="${y}"/>`).join('');
+$('moedas').innerHTML=Array.from({length:46},(_,i)=>{const x=98+(i*47)%206,y=158-(i%4)*13*(1-Math.abs(x-200)/150);return `<ellipse cx="${x}" cy="${y.toFixed(1)}" rx="15" ry="8" fill="${i%3?'#f4b52e':'#ffd970'}" stroke="#a9660f" stroke-width="1.6"/>`}).join('');
+
+function mapa(anima){
+  const feitas=Math.max(0,Math.min(e.n,5));
+  $('rotas').innerHTML='<circle cx="205" cy="535" r="5" fill="#b3211b"/>'+ROTAS.slice(0,feitas).map((d,i)=>{
+    const [x,y]=FIMROTA[i];
+    const marca=i===4?`<path d="M${x-14} ${y-14}l28 28m0-28l-28 28" stroke="#b3211b" stroke-width="8" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="7" fill="#b3211b" stroke="#fff3d0" stroke-width="2"/>`;
+    return `<g class="${anima&&i===feitas-1?'anda':''}"><mask id="v${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="600"><path class="veu" pathLength="1" d="${d}"/></mask><path class="rota" mask="url(#v${i})" d="${d}"/>${marca}</g>`}).join('');
+}
+function fala(t,nao){
+  $('fala').classList.remove('nao');
+  if(nao){void $('fala').offsetWidth;$('fala').classList.add('nao');const b=document.createElement('strong');b.textContent='You shall not pass!';$('diz').replaceChildren(b,t)}
+  else $('diz').textContent=t;
+}
+function pergunta(p){
+  $('opcoes').replaceChildren(...p.opcoes.map((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+    b.onclick=()=>{
+      if(k===p.certa){e.porta=true;salva();papel();scrollTo(0,0);$('titulo').focus({preventScroll:true})}
+      else{b.disabled=true;fala('Resposta errada. Tente outra vez.',true)}
+    };return b}));
+}
+function papel(){
+  const i=Math.min(e.n,4),p=PISTAS[i],ultima=i===4;
+  $('passo').innerHTML=PISTAS.map((_,k)=>k===4?'<i class="x">X</i>':`<i class="${k<e.n?'ok':''}"></i>`).join('');
+  $('passo').setAttribute('aria-label',`Charada ${i+1} de 5`);$('passo').setAttribute('role','img');
+  $('titulo').textContent=p.titulo;$('charada').replaceChildren(...p.charada.split('\n').map(v=>{const l=document.createElement('span');l.textContent=v;return l}));
+  $('opcoes').hidden=e.porta;$('enigma').hidden=!e.porta;
+  fala(e.porta?p.bravo:p.pergunta);if(!e.porta)pergunta(p);
+  $('form').hidden=ultima;$('achei').hidden=!ultima;
+  $('dica').textContent=p.dica;$('dica').hidden=!e.dica;$('verdica').hidden=e.dica;
+  $('pular').hidden=ultima||e.erros<3;
+  $('msg').textContent='';$('palavra').value='';
+}
+function tela(q){for(const k of['capa','jogo','fim'])$(k).hidden=k!==q}
+function mostra(){
+  if(e.n<0)return tela('capa');
+  if(e.n>4)return tela('fim');
+  tela('jogo');$('papel').hidden=false;$('seguir').hidden=true;papel();mapa();
+}
+function avanca(){
+  e={...novo(),n:e.n+1};salva();
+  $('papel').hidden=true;$('seguir').hidden=false;
+  $('seguir').textContent=e.n===4?'Última pergunta de Gandalf':'Voltar a Gandalf';
+  mapa(true);vai($('mapa'));$('seguir').focus({preventScroll:true});
+}
+$('comecar').onclick=()=>{e.n=0;salva();mostra();scrollTo(0,0)};
+$('seguir').onclick=()=>{if(e.n>4){tela('fim');scrollTo(0,0);return}mostra();scrollTo(0,0);$('opcoes').firstChild?.focus({preventScroll:true})};
+$('form').onsubmit=ev=>{
+  ev.preventDefault();
+  const v=limpa($('palavra').value);
+  if(!v){$('msg').textContent='Digite a palavra que está no bilhete.';return}
+  if(v===limpa(PISTAS[e.n].palavra)){$('palavra').blur();avanca();return}
+  e.erros++;salva();$('pular').hidden=e.erros<3;
+  $('msg').textContent='Essa palavra não abre o caminho. Confira o bilhete.';$('palavra').select();
+};
+$('verdica').onclick=()=>{e.dica=true;salva();$('dica').hidden=false;$('verdica').hidden=true};
+$('pular').onclick=avanca;
+$('achei').onclick=()=>{e.n=5;salva();tela('fim');scrollTo(0,0)};
+$('rever').onclick=()=>{tela('jogo');$('papel').hidden=true;$('seguir').hidden=false;$('seguir').textContent='Voltar ao tesouro';mapa(true);scrollTo(0,0)};
+let certeza=0;
+$('zerar').onclick=()=>{
+  if(!certeza){certeza=setTimeout(()=>{certeza=0;$('zerar').textContent='Recomeçar do início'},4000);$('zerar').textContent='Toque de novo para apagar o progresso';return}
+  clearTimeout(certeza);certeza=0;$('zerar').textContent='Recomeçar do início';e=novo();salva();mostra();scrollTo(0,0)};
+try{const s=JSON.parse(localStorage.getItem(CH));if(s&&Number.isInteger(s.n)&&s.n<=5)e={...novo(),...s}}catch{}
+mostra();
+}
+</script>
+</body>
+</html>
