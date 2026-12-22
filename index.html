@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mapa do tesouro</title>
-<meta name="claude:search" content="Caça ao tesouro em português para jogar no celular dentro de casa, com Gandalf e o capitão Jack Sparrow como guias. O jogador responde a uma pergunta sobre a Terra-média ou os piratas, lê uma charada, encontra o bilhete escondido, digita a palavra secreta e vê o caminho avançar num mapa ilustrado até o X. Visual de mapa antigo, com navio pirata, montanha e mar. Também: treasure hunt, gincana, scavenger hunt.">
+<meta name="claude:search" content="Caça ao tesouro em português para jogar no celular dentro de casa, com Gandalf, Jack Sparrow e Obi-Wan Kenobi como guias e música para cada um. O jogador responde a uma pergunta temática, lê uma charada, encontra o bilhete escondido, digita a palavra secreta e vê o caminho avançar num mapa ilustrado até o X. Visual de mapa antigo, com navio pirata, montanha e mar. Também: treasure hunt, gincana, scavenger hunt.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Pirata+One&display=swap">
@@ -23,7 +23,7 @@ button.leve{background:none;color:inherit;text-decoration:underline;text-underli
 
 #capa,#fim{min-height:100%;display:grid;position:relative;isolation:isolate;overflow:hidden}
 #capa>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-#capa{align-content:space-between;justify-items:center;text-align:center;padding:clamp(24px,6vh,64px) 24px clamp(20px,4vh,44px)}
+#capa{align-content:space-between;justify-items:center;text-align:center;padding:max(78px,7vh) 24px clamp(20px,4vh,44px)}
 #capa h1{font-size:clamp(48px,14vw,84px);color:#fff0c4}
 #capa .txt{max-width:25em;margin-top:10px;color:#fff0c4}
 #capa .pe{display:grid;gap:14px;justify-items:center;max-width:25em}
@@ -44,6 +44,7 @@ button.leve{background:none;color:inherit;text-decoration:underline;text-underli
 .fala b{display:block;font-size:15px;color:var(--lacre)}
 .fala strong{display:block;font:400 31px/1.05 "Pirata One",serif}
 .jack svg{background:#e2a04a}
+.obi svg{background:#1d2d5c}
 .nao svg{background:#c8481b}.nao p{background:var(--tinta);color:#ffe9ae}.nao p::before{border-right-color:var(--tinta)}.nao b{color:var(--ouro)}
 .nao{animation:treme .45s}
 @keyframes treme{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
@@ -59,6 +60,9 @@ input{width:100%;border:2px solid var(--tinta);background:#fff3d0;color:var(--ti
 #mapa{scroll-margin-top:10px}
 #mapa svg{display:block;width:100%;max-width:560px;margin:auto;height:auto}
 #seguir{display:block;margin:14px auto 0;width:min(100%,420px)}
+body{position:relative}
+#som{position:absolute;top:20px;right:16px;z-index:5;display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 14px;background:#07303acc;color:#ffe9ae;border:2px solid #ffe9ae;font-size:16px}
+#som:hover{background:#07303a}#som[aria-pressed=true] #risco{display:none}
 .topo{margin-bottom:-6px}
 button.contorno{background:none;color:#ffe9ae;border:2px solid #ffe9ae;padding:8px 18px}
 button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
@@ -66,7 +70,7 @@ button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
 @media(max-width:360px){#charada{font-size:19px}}
 
 #fim{align-content:center;justify-items:center;text-align:center;gap:14px;padding:32px 20px;background:radial-gradient(circle at 50% 42%,#c8791d 0,#7a3310 38%,#2a120c 78%)}
-#fim svg{width:min(100%,480px);height:auto}
+#fim svg{width:min(100%,600px);height:auto}
 #fim h2{font-size:clamp(44px,12vw,68px);color:#ffe9ae}
 #fim p{max-width:25em;color:#ffe9ae}
 
@@ -145,7 +149,37 @@ button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
     <path d="M100 34Q124 32 142 10 178 12 186 56 144 40 100 52z" fill="#5f3e26"/>
     <path d="M58 10Q76 32 100 34 124 32 142 10" fill="none" stroke="#c49a62" stroke-width="2.5"/>
   </symbol>
+  <symbol id="obi" viewBox="0 0 200 340" overflow="visible">
+    <!-- sabre -->
+    <path d="M174 150V-14" stroke="#3f8cff" stroke-width="26" stroke-linecap="round" opacity=".28"/><path d="M174 150V-14" stroke="#7fb6ff" stroke-width="14" stroke-linecap="round" opacity=".7"/><path d="M174 150V-14" stroke="#f4faff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M168 150H180V206H168z" fill="#aeb6bb"/><path d="M174 150H180V206H174z" fill="#6f787e"/><path d="M167 156H181M167 198H181" stroke="#2b2f33" stroke-width="4"/>
+    <!-- manto e túnica -->
+    <path d="M100 120Q48 126 36 190 24 262 16 340H184Q176 262 164 190 152 126 100 120z" fill="#6f4b30"/>
+    <path d="M124 122Q152 130 164 190 176 262 184 340H132z" fill="#523421"/>
+    <path d="M58 134Q64 102 100 102 136 102 142 134 100 160 58 134z" fill="#523421"/>
+    <path d="M78 126 62 340H138L122 126z" fill="#e6d6b0"/>
+    <path d="M86 108H114V132L100 152 86 132z" fill="#c98d63"/>
+    <path d="M122 124 72 214H92L130 146zM78 124 128 214H108L70 146z" fill="#cbb482"/>
+    <path d="M69 212H131L133 230H67z" fill="#4a2c18"/><path d="M92 213h16v16H92z" fill="#c9ccc8"/>
+    <!-- rosto -->
+    <path d="M67 50H133Q137 92 122 112 100 132 78 112 63 92 67 50z" fill="#e5b088"/>
+    <path d="M106 50H133Q137 92 122 112 112 122 104 124 116 92 106 50z" fill="#cf9468"/>
+    <path d="M67 74Q64 106 81 122 100 137 119 122 136 106 133 74 128 90 116 93 100 86 84 93 72 90 67 74z" fill="#a8642f"/>
+    <path d="M133 74Q136 106 119 122 110 130 102 131 114 112 116 93 128 90 133 74z" fill="#854a20"/>
+    <path d="M88 103Q100 98 112 103 100 111 88 103z" fill="#8a3f2a"/>
+    <path d="M98 72Q93 86 95 88 101 92 107 87" fill="none" stroke="#a8683f" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M75 71Q83 65 92 71 84 77 75 71zM108 71Q117 65 125 71 116 77 108 71z" fill="#fff"/><circle cx="84" cy="71" r="3.2" fill="#2f6f9c"/><circle cx="116" cy="71" r="3.2" fill="#2f6f9c"/>
+    <path d="M72 62Q82 56 93 62M107 62Q118 56 128 62" fill="none" stroke="#854a20" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M64 76Q52 16 98 12 148 10 136 76L131 70Q132 46 118 36 96 48 76 38 68 50 69 70z" fill="#a8642f"/>
+    <path d="M98 12Q148 10 136 76L131 70Q132 46 118 36 118 20 98 12z" fill="#854a20"/>
+    <path d="M78 24Q92 16 108 20M72 34Q84 26 98 28" fill="none" stroke="#c98343" stroke-width="3" stroke-linecap="round"/>
+    <!-- braço -->
+    <path d="M136 136Q156 150 160 176L190 178Q192 212 160 222 130 210 122 178z" fill="#6f4b30"/><path d="M160 222Q192 212 190 178L178 177Q180 202 148 216z" fill="#523421"/>
+    <path d="M163 170Q174 163 185 170 188 181 180 187 166 188 161 181z" fill="#e5b088" stroke="#a8683f" stroke-width="1.5"/>
+  </symbol>
 </svg>
+
+<button id="som" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/><path id="risco" d="M3 3l18 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span></span></button>
 
 <section id="capa">
   <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -181,7 +215,7 @@ button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
   </svg>
   <div><h1>Mapa do tesouro</h1><p class="txt">Um tesouro com o seu nome está escondido nesta casa, e Gandalf guarda o caminho.</p></div>
   <div class="pe">
-    <p class="txt" id="regras">Responda às perguntas do mago, decifre as cinco charadas e procure os bilhetes com as palavras secretas.</p>
+    <p class="txt" id="regras">Responda às perguntas dos guardiões, decifre as cinco charadas e procure os bilhetes com as palavras secretas.</p>
     <button id="comecar">Falar com Gandalf</button>
     <button class="leve" id="zerar" hidden>Recomeçar do início</button>
   </div>
@@ -252,9 +286,11 @@ button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
 </main>
 
 <section id="fim" hidden>
-  <svg viewBox="-96 -70 440 370" aria-hidden="true">
+  <svg viewBox="-96 -112 592 412" aria-hidden="true">
     <defs><linearGradient id="mad" x2="0" y2="1"><stop stop-color="#a9602c"/><stop offset="1" stop-color="#5a2b14"/></linearGradient></defs>
-    <ellipse cx="130" cy="272" rx="212" ry="16" fill="#190a07"/>
+    <ellipse cx="200" cy="272" rx="288" ry="18" fill="#190a07"/>
+    <use href="#jack" x="112" y="-92" width="176" height="299"/>
+    <use href="#obi" x="306" y="-42" width="185" height="314"/>
     <use href="#mago" x="-92" y="-42" width="185" height="314"/>
     <path d="M78 140Q84 52 122 46H278Q316 52 322 140z" fill="#3a190d"/>
     <path d="M78 140Q84 52 122 46H278Q316 52 322 140h-15Q300 68 272 62H128Q100 68 93 140z" fill="url(#mad)"/>
@@ -267,14 +303,92 @@ button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
     <path d="M178 166h44v36q-22 18-44 0z" fill="#f4b52e" stroke="#7a4524" stroke-width="3"/><path d="M200 178a6 6 0 0 1 3 11l3 10h-12l3-10a6 6 0 0 1 3-11z" fill="#2a120c"/>
   </svg>
   <h2>O tesouro é seu!</h2>
-  <p>Gandalf baixa o cajado, Jack Sparrow tira o chapéu: você respondeu às perguntas, atravessou o estreito e chegou ao fim do mapa. Pode abrir o seu presente.</p>
+  <p>Gandalf baixa o cajado, Jack Sparrow faz uma reverência e Obi-Wan sorri: você respondeu às perguntas, atravessou o estreito e chegou ao fim do mapa. Pode abrir o seu presente.</p>
   <button class="contorno inicio" id="inicio2">Voltar ao início</button>
   <button class="leve" id="rever">Ver o mapa completo</button>
 </section>
 
 <script>
+/* ===== TRILHAS: melodias originais, tocadas pelo próprio navegador ===== */
+const TEMAS={
+ // Gandalf: flauta e harpa, calma
+ mago:{u:.74,n:4,mel:[[[74,1.5],[76,.5],[77,1],[81,1]],[[79,2],[76,1],[72,1]],[[74,1.5],[77,.5],[76,1],[72,1]],[[69,3]],[[69,1],[72,1],[74,1],[76,1]],[[77,1.5],[79,.5],[81,2]],[[79,1],[76,1],[77,1],[76,1]],[[74,3]]],
+  ac:[[50,57,62,65],[48,55,60,64],[46,53,58,62],[45,52,57,60],[53,57,60,65],[50,57,62,65],[48,55,60,64],[50,57,62,65]]},
+ // Jack: dança de taverna em 6/8
+ jack:{u:.185,n:6,mel:[[[76,1],[71,1],[76,1],[79,2],[78,1]],[[76,2],[74,1],[71,3]],[[72,1],[74,1],[76,1],[74,2],[71,1]],[[69,2],[67,1],[71,3]],[[76,1],[78,1],[79,1],[83,2],[81,1]],[[79,2],[76,1],[74,3]],[[72,1],[71,1],[69,1],[71,2],[75,1]],[[76,5]]],
+  ac:[[40,59,64,67],[43,59,62,67],[48,60,64,67],[43,59,62,67],[40,59,64,67],[43,59,62,67],[47,59,63,66],[40,59,64,67]]},
+ // Obi-Wan: trompa e brilho de estrelas
+ obi:{u:.8,n:4,mel:[[[69,3],[74,1]],[[76,3],[80,1]],[[78,2],[74,2]],[[76,4]],[[71,3],[73,1]],[[74,2],[78,2]],[[76,2],[73,1],[71,1]],[[69,4]]],
+  ac:[[50,57,62,66],[52,56,59,64],[47,54,62,66],[45,57,61,64],[43,55,59,62],[47,54,62,66],[52,56,59,64],[45,57,61,64]]}
+};
+function nota(c,out,m,t,d,g,tipo,corte,ataque,vib){
+  const o=c.createOscillator(),f=c.createBiquadFilter(),v=c.createGain();
+  o.type=tipo;o.frequency.value=440*2**((m-69)/12);f.type='lowpass';f.frequency.value=corte;
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+ataque);
+  v.gain.setValueAtTime(g,Math.max(t+ataque,t+d*.7));v.gain.linearRampToValueAtTime(0,t+d);
+  if(vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5;lg.gain.value=vib;l.connect(lg).connect(o.detune);l.start(t);l.stop(t+d)}
+  o.connect(f).connect(v).connect(out);o.start(t);o.stop(t+d+.02);
+}
+function dedilha(c,out,m,t,d,g,tipo){
+  const o=c.createOscillator(),v=c.createGain();o.type=tipo;o.frequency.value=440*2**((m-69)/12);
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0005,t+d);
+  o.connect(v).connect(out);o.start(t);o.stop(t+d+.02);
+}
+// agenda um compasso e devolve quando o próximo começa
+function compasso(c,out,id,k,t){
+  const T=TEMAS[id],i=k%8,a=T.ac[i],u=T.u,volta=(k>>3)%2;let p=t;
+  for(const[m,d]of T.mel[i]){
+    if(id==='mago')nota(c,out,m-(volta?12:0),p,d*u*.97,.2,'triangle',2400,.06,9);
+    else if(id==='jack'){nota(c,out,m,p,d*u*.88,.085,'sawtooth',2300,.012,0);nota(c,out,m-12,p,d*u*.88,.05,'square',1500,.012,0)}
+    else{nota(c,out,m-(volta?0:12),p,d*u*.98,.15,'sawtooth',volta?1300:950,.12,5);nota(c,out,m-12,p,d*u*.98,.07,'triangle',1500,.12,0)}
+    p+=d*u;
+  }
+  const fim=T.n*u;
+  if(id==='mago'){
+    for(const m of a)nota(c,out,m,t,fim*1.05,.035,'triangle',900,.5,0);
+    [0,1,2,3,2,3,2,1].forEach((x,j)=>dedilha(c,out,a[x]+12,t+j*u/2,1.3,.07,'triangle'));
+  }else if(id==='jack'){
+    dedilha(c,out,a[0]+12,t,.4,.26,'triangle');dedilha(c,out,a[0]+19,t+3*u,.4,.2,'triangle');
+    for(const x of[1,2,4,5])for(const m of a.slice(1))nota(c,out,m,t+x*u,.1,.03,'square',1400,.006,0);
+    for(const x of[0,3]){const o=c.createOscillator(),v=c.createGain();o.frequency.setValueAtTime(170,t+x*u);o.frequency.exponentialRampToValueAtTime(55,t+x*u+.12);v.gain.setValueAtTime(.3,t+x*u);v.gain.exponentialRampToValueAtTime(.001,t+x*u+.16);o.connect(v).connect(out);o.start(t+x*u);o.stop(t+x*u+.18)}
+  }else{
+    for(const m of a)nota(c,out,m,t,fim*1.1,.035,'sawtooth',650,.9,4);
+    [1.5,2.5,3.5].forEach((x,j)=>dedilha(c,out,a[j+1]+24,t+x*u,1.8,.03,'sine'));
+  }
+  return t+fim;
+}
+function saida(c){
+  const m=c.createGain(),k=c.createDynamicsCompressor(),d=c.createDelay(1),r=c.createGain();
+  m.gain.value=.8;d.delayTime.value=.31;r.gain.value=.26;
+  m.connect(k);m.connect(d);d.connect(r);r.connect(d);r.connect(k);k.connect(c.destination);return m;
+}
+/* ===== fim das trilhas ===== */
+const som={c:null,out:null,bus:null,id:null,quer:'mago',mudo:false,k:0,t:0,timer:0};
+try{som.mudo=localStorage.getItem('mapa-tesouro-mudo')==='1'}catch{}
+function toca(id){
+  som.quer=id;if(!som.c||som.mudo||som.id===id)return;
+  const c=som.c,agora=c.currentTime;calaBus();
+  som.bus=c.createGain();som.bus.gain.setValueAtTime(0,agora);som.bus.gain.linearRampToValueAtTime(1,agora+.7);som.bus.connect(som.out);
+  som.id=id;som.k=0;som.t=agora+.15;
+  const gira=()=>{while(som.t<c.currentTime+1)som.t=compasso(c,som.bus,som.id,som.k++,Math.max(som.t,c.currentTime+.02))};
+  gira();som.timer=setInterval(gira,250);
+}
+function calaBus(){
+  clearInterval(som.timer);som.id=null;if(!som.bus)return;
+  const b=som.bus,t=som.c.currentTime;som.bus=null;b.gain.cancelScheduledValues(t);b.gain.setValueAtTime(b.gain.value,t);b.gain.linearRampToValueAtTime(0,t+.6);setTimeout(()=>b.disconnect(),900);
+}
+function liga(){ // o navegador só libera som depois de um toque
+  if(som.mudo)return;
+  if(!som.c){
+    const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+    som.c=new A();som.out=saida(som.c);
+  }
+  if(som.c.state!=='running')som.c.resume().catch(()=>{});
+  toca(som.quer);
+}
 {
-/* ===== EDITE AQUI: perguntas (certa: 0, 1 ou 2; quem:'jack' troca o Gandalf pelo Jack), charadas, dicas e palavras dos bilhetes ===== */
+/* ===== EDITE AQUI: perguntas (certa: 0, 1 ou 2; quem:'jack' ou 'obi' troca o Gandalf), charadas, dicas e palavras dos bilhetes ===== */
 const PISTAS=[
  {pergunta:'Alto lá, viajante! Do Estreito do Kraken só sai quem conhece a Terra-média. Quem levou o Um Anel até Mordor?',
   opcoes:['Legolas','Frodo','Gimli'], certa:1,
@@ -294,18 +408,18 @@ const PISTAS=[
   titulo:'O porto', palavra:'BÚSSOLA',
   charada:'Siga o estreito até encontrar o cais\nonde o navio de rodas descansa em paz.\nNão tem vela, nem remo, nem maré:\nquem desembarca ali segue a pé.',
   dica:'Já tentei: esse navio não flutua. Tem motor, buzina e quatro rodas. Procure onde o carro fica guardado.'},
- {pergunta:'Vejo que você sobreviveu ao pirata e ainda trouxe a bússola dele. Que espada Bilbo deu a Frodo?',
-  opcoes:['Andúril','Ferroada','Glamdring'], certa:1,
-  bravo:'Ferroada! Ela brilha quando há orcs por perto. Suba à torre.',
+ {pergunta:'Ei, jovem Skywalker... Guarde a bússola do pirata e sinta a Força. Eu sou Obi-Wan Kenobi. Qual é a cor do meu sabre de luz?',
+  quem:'obi', opcoes:['Vermelho','Verde','Azul'], certa:2,
+  bravo:'Azul. Uma arma elegante, para tempos mais civilizados. Agora suba à torre.',
   titulo:'A torre do cartógrafo', palavra:'DRAGÃO',
   charada:'Todo mapa nasce da mão de alguém,\ne esse alguém precisa dormir também.\nOnde repousa a cabeça e sonha,\nprocure embaixo da fronha.',
-  dica:'Vá ao quarto de quem fez este mapa e levante o travesseiro.'},
- {pergunta:'O dragão dorme, e esta é a minha última pergunta. Onde o Um Anel foi destruído?',
-  opcoes:['Na Montanha da Perdição','No Condado','No Abismo de Helm'], certa:0,
-  bravo:'Você provou o seu valor. O tesouro está perto.',
+  dica:'Sinta a Força, jovem Skywalker: ela vem do quarto de quem fez este mapa, embaixo do travesseiro.'},
+ {pergunta:'Você passou por um dragão, jovem Skywalker. Nem em Tatooine vi tamanha coragem. Última pergunta: quem foi meu aprendiz antes de Luke?',
+  quem:'obi', opcoes:['Anakin','Han Solo','Yoda'], certa:0,
+  bravo:'Anakin... Você escolheu um caminho melhor. O tesouro está perto. Que a Força esteja com você.',
   titulo:'O X do mapa',
   charada:'A jornada termina no grande salão,\nonde todos se juntam depois da missão.\nNão cave na areia nem olhe pro chão:\nnas prateleiras está o baú do capitão.',
-  dica:'Fica na sala: é a estante.'}
+  dica:'Confie nos seus sentimentos. O que você procura está na sala, na estante.'}
 ];
 /* ===== fim da parte editável ===== */
 
@@ -331,10 +445,10 @@ function mapa(anima){
     const marca=i===4?`<path d="M${x-14} ${y-14}l28 28m0-28l-28 28" stroke="#b3211b" stroke-width="8" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="7" fill="#b3211b" stroke="#fff3d0" stroke-width="2"/>`;
     return `<g class="${anima&&i===feitas-1?'anda':''}"><mask id="v${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="600"><path class="veu" pathLength="1" d="${d}"/></mask><path class="rota" mask="url(#v${i})" d="${d}"/>${marca}</g>`}).join('');
 }
-const ERROU={mago:'You shall not pass!',jack:'Why is the rum gone?!'},NOME={mago:'Gandalf',jack:'Capitão Jack Sparrow'};
+const ERROU={mago:'You shall not pass!',jack:'Why is the rum gone?!',obi:"These aren't the droids you're looking for."},NOME={mago:'Gandalf',jack:'Capitão Jack Sparrow',obi:'Obi-Wan Kenobi'};
 const guia=()=>PISTAS[Math.min(e.n,4)].quem||'mago';
 function fala(t,nao){
-  const q=guia();$('cara').setAttribute('href','#'+q);$('quem').textContent=NOME[q];$('fala').classList.toggle('jack',q==='jack');
+  const q=guia();$('cara').setAttribute('href','#'+q);$('quem').textContent=NOME[q];for(const k in NOME)$('fala').classList.toggle(k,k===q);
   $('fala').classList.remove('nao');
   if(nao){void $('fala').offsetWidth;$('fala').classList.add('nao');const b=document.createElement('strong');b.textContent=ERROU[guia()];$('diz').replaceChildren(b,t)}
   else $('diz').textContent=t;
@@ -347,7 +461,7 @@ function pergunta(p){
     };return b}));
 }
 function papel(){
-  const i=Math.min(e.n,4),p=PISTAS[i],ultima=i===4;
+  const i=Math.min(e.n,4),p=PISTAS[i],ultima=i===4;toca(guia());
   $('passo').innerHTML=PISTAS.map((_,k)=>k===4?'<i class="x">X</i>':`<i class="${k<e.n?'ok':''}"></i>`).join('');
   $('passo').setAttribute('aria-label',`Charada ${i+1} de 5`);$('passo').setAttribute('role','img');
   $('titulo').textContent=p.titulo;$('charada').replaceChildren(...p.charada.split('\n').map(v=>{const l=document.createElement('span');l.textContent=v;return l}));
@@ -361,17 +475,17 @@ function papel(){
 function tela(q){for(const k of['capa','jogo','fim'])$(k).hidden=k!==q}
 function capa(){
   $('comecar').textContent=e.n<0?'Falar com Gandalf':e.n>4?'Ver o tesouro':'Continuar a jornada';
-  $('zerar').hidden=e.n<0;$('regras').hidden=e.n>=0;tela('capa');scrollTo(0,0);
+  toca('mago');$('zerar').hidden=e.n<0;$('regras').hidden=e.n>=0;tela('capa');scrollTo(0,0);
 }
 function mostra(){
   if(e.n<0)return capa();
-  if(e.n>4)return tela('fim');
+  if(e.n>4){toca('obi');return tela('fim')}
   tela('jogo');$('papel').hidden=false;$('seguir').hidden=true;papel();mapa();
 }
 function avanca(){
   e={...novo(),n:e.n+1};salva();
   $('papel').hidden=true;$('seguir').hidden=false;
-  $('seguir').textContent=['','Quem vem aí? Um pirata!','Seguir com Jack Sparrow','Voltar a Gandalf','Última pergunta de Gandalf'][e.n];
+  $('seguir').textContent=['','Quem vem aí? Um pirata!','Seguir com Jack Sparrow','Sinto uma presença na Força...','Última pergunta de Obi-Wan'][e.n];
   mapa(true);vai($('mapa'));$('seguir').focus({preventScroll:true});
 }
 for(const b of document.querySelectorAll('.inicio'))b.onclick=()=>{capa();$('comecar').focus({preventScroll:true})};
@@ -389,6 +503,11 @@ $('verdica').onclick=()=>{e.dica=true;salva();$('dica').hidden=false;$('verdica'
 $('pular').onclick=avanca;
 $('achei').onclick=()=>{e.n=5;salva();tela('fim');scrollTo(0,0)};
 $('rever').onclick=()=>{tela('jogo');$('papel').hidden=true;$('seguir').hidden=false;$('seguir').textContent='Voltar ao tesouro';mapa(true);scrollTo(0,0)};
+const botaoSom=()=>{$('som').setAttribute('aria-pressed',!som.mudo);$('som').lastChild.textContent=som.mudo?'Mudo':'Música'};
+$('som').onclick=()=>{som.mudo=!som.mudo;try{localStorage.setItem('mapa-tesouro-mudo',som.mudo?'1':'0')}catch{}if(som.mudo){if(som.c)calaBus()}else liga();botaoSom()};
+botaoSom();
+document.addEventListener('click',ev=>{if(!ev.target.closest('#som'))liga()});
+document.addEventListener('visibilitychange',()=>{if(som.c)document.hidden?som.c.suspend():som.mudo||som.c.resume().catch(()=>{})});
 let certeza=0;
 $('zerar').onclick=()=>{
   if(!certeza){certeza=setTimeout(()=>{certeza=0;$('zerar').textContent='Recomeçar do início'},4000);$('zerar').textContent='Toque de novo para apagar o progresso';return}
