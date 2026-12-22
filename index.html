@@ -22,11 +22,14 @@ button.leve{background:none;color:inherit;text-decoration:underline;text-underli
 :focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 
 #capa,#fim{min-height:100%;display:grid;position:relative;isolation:isolate;overflow:hidden}
-#capa>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-#capa{align-content:space-between;justify-items:center;text-align:center;padding:max(78px,7vh) 24px clamp(20px,4vh,44px)}
-#capa h1{font-size:clamp(48px,14vw,84px);color:#fff0c4}
+#capa{background:#0a2f45;grid-template-rows:auto minmax(250px,1fr) auto}
+@media(max-height:690px){#capa{padding-top:62px;padding-bottom:16px;grid-template-rows:auto minmax(200px,1fr) auto}#capa .txt{font-size:16px;line-height:1.35;margin-top:4px}#capa .pe{gap:8px;padding-top:12px}}
+.cena{position:relative;z-index:-1;justify-self:stretch;margin:14px -24px 0}
+.cena svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#capa{justify-items:center;text-align:center;padding:max(78px,7vh) 24px clamp(20px,4vh,44px)}
+#capa h1{font-size:clamp(42px,min(13vw,9vh),84px);color:#fff0c4}
 #capa .txt{max-width:25em;margin-top:10px;color:#fff0c4}
-#capa .pe{display:grid;gap:14px;justify-items:center;max-width:25em}
+#capa .pe{display:grid;gap:12px;padding-top:26px;justify-items:center;max-width:25em}
 
 #jogo{max-width:1120px;margin:auto;padding:20px 16px 40px;display:grid;gap:22px}
 #papel{background:var(--papel);color:var(--tinta);padding:26px 22px 20px;border-radius:3px;box-shadow:0 10px 0 #04222a;scroll-margin-top:16px}
@@ -182,38 +185,51 @@ button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
 <button id="som" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/><path id="risco" d="M3 3l18 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span></span></button>
 
 <section id="capa">
-  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <div><h1>Mapa do tesouro</h1><p class="txt">Um tesouro com o seu nome está escondido nesta casa. Três guardiões conhecem o caminho.</p></div>
+  <div class="cena"><svg viewBox="0 206 400 424" aria-hidden="true">
     <defs>
-      <linearGradient id="ceu" x2="0" y2="1"><stop stop-color="#0a2f45"/><stop offset=".55" stop-color="#1f7476"/><stop offset="1" stop-color="#e79a4a"/></linearGradient>
-      <linearGradient id="agua" x2="0" y2="1"><stop stop-color="#27797a"/><stop offset="1" stop-color="#062a35"/></linearGradient>
+      <linearGradient id="ceu" gradientUnits="userSpaceOnUse" x1="0" y1="-60" x2="0" y2="510"><stop stop-color="#0a2f45"/><stop offset=".62" stop-color="#1f7476"/><stop offset="1" stop-color="#e79a4a"/></linearGradient>
+      <linearGradient id="agua" gradientUnits="userSpaceOnUse" x1="0" y1="508" x2="0" y2="640"><stop stop-color="#27797a"/><stop offset="1" stop-color="#0b3f4a"/></linearGradient>
     </defs>
-    <path fill="url(#ceu)" d="M-400 0H800V510H-400z"/>
-    <circle cx="292" cy="330" r="52" fill="#ffe3a0"/>
-    <path fill="#3f8583" d="M-400 510V452q90-50 170-20t140-30 120 26 130-24 130 30 150-34 120 40 240-20v90z"/>
+    <path fill="url(#ceu)" d="M-1500-1500H1900V512H-1500z"/>
+    <circle cx="300" cy="330" r="50" fill="#ffe3a0"/>
+    <path fill="#3f8583" d="M-1500 512L-1500 470L-1480 460L-1460 449L-1440 440L-1420 436L-1400 435L-1380 438L-1360 441L-1340 442L-1320 440L-1300 434L-1280 428L-1260 422L-1240 420L-1220 423L-1200 431L-1180 443L-1160 456L-1140 467L-1120 473L-1100 474L-1080 469L-1060 462L-1040 455L-1020 450L-1000 449L-980 450L-960 453L-940 455L-920 453L-900 447L-880 438L-860 427L-840 418L-820 414L-800 415L-780 422L-760 432L-740 444L-720 454L-700 461L-680 462L-660 460L-640 456L-620 453L-600 453L-580 456L-560 461L-540 466L-520 469L-500 466L-480 459L-460 448L-440 435L-420 424L-400 417L-380 416L-360 420L-340 428L-320 437L-300 444L-280 447L-260 447L-240 445L-220 443L-200 443L-180 447L-160 454L-140 464L-120 472L-100 477L-80 476L-60 470L-40 459L-20 446L0 435L20 428L40 425L60 428L80 432L100 437L120 439L140 438L160 435L180 430L200 428L220 429L240 435L260 446L280 458L300 469L320 476L340 478L360 474L380 465L400 455L420 447L440 441L460 440L480 442L500 444L520 445L540 443L560 437L580 430L600 422L620 417L640 417L660 423L680 434L700 447L720 459L740 467L760 471L780 469L800 464L820 457L840 453L860 452L880 453L900 457L920 459L940 459L960 454L980 445L1000 434L1020 423L1040 415L1060 413L1080 417L1100 426L1120 437L1140 447L1160 454L1180 457L1200 456L1220 453L1240 451L1260 451L1280 454L1300 460L1320 467L1340 472L1360 472L1380 467L1400 457L1420 444L1440 431L1460 422L1480 418L1500 420L1520 425L1540 433L1560 439L1580 443L1600 443L1620 441L1640 438L1660 438L1680 441L1700 448L1720 459L1740 469L1760 476L1780 479L1800 475L1820 466L1840 455L1860 443L1880 434L1900 430V512z"/>
     <g transform="translate(100)">
     <path fill="#17505a" d="M-60 512q70-24 104-96 26-62 58-108 10-15 21-3 20 28 34 62 34 86 122 145z"/>
     <path fill="#0d3a45" d="M112 302q-4 60 14 96t0 114H279q-88-59-122-145-14-34-34-62-6-7-11-3z"/>
     <path fill="#fff0c4" d="M112 302q-22 30-38 62l16-8 10 12 13-14 12 16 12-12 17 6q-14-34-31-59-6-7-11-3z"/>
-    <path fill="#ffb13b" d="M113 512v-20q0-14 12-14t12 14v20z"/>
+    <path fill="#ffb13b" d="M95 512v-20q0-14 12-14t12 14v20z"/>
     </g>
-    <path fill="url(#agua)" d="M-400 508H800V900H-400z"/>
-    <g stroke="#ffd98c" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M262 524h62M274 538h40M250 552h30M300 552h34"/></g>
-    <!-- navio -->
-    <g transform="translate(308 566) scale(.78)">
-      <path fill="#06222b" d="M-78 34q-8-22-10-44l22 4q4 14 14 16H48l34-20q-2 30-22 52-60 14-130 0z"/>
-      <path stroke="#06222b" stroke-width="5" d="M-42 14V-104M8 14V-136M50 8V-88M58-4l48-26"/>
-      <path fill="#12171b" d="M-66-92q24 8 48 0 8 34-2 62-22-10-46 0 8-30 0-62zM-22-122q30 10 62 0 10 46-4 84-26-12-56 0 10-42-2-84zM32-78q20 6 40 0 6 28-4 52-16-8-34 0 6-26-2-52z"/>
-      <path fill="#2f3a3e" d="M24-120q9 0 16-2 10 46-4 84l-14-4q12-36 2-78zM-32-90q8 0 14-2 8 34-2 62l-12-3q8-28 0-57z"/>
-      <path fill="#b3211b" d="M8-136q14-8 30 0-12 6 0 13-16 5-30 0z"/>
-      <path fill="#ffb13b" d="M-80-6h9v9h-9zM-30 22h6v6h-6zM-8 23h6v6h-6zM14 22h6v6h-6zM36 20h6v6h-6z"/>
+    <path fill="url(#agua)" d="M-1500 510H1900V2400H-1500z"/>
+    <g stroke="#ffd98c" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M196 524h30M184 540h22M372 526h40"/></g>
+    <!-- nave -->
+    <g transform="translate(22 212) scale(.6)">
+      <g stroke="#24313a" stroke-width="2" stroke-linejoin="round">
+        <path d="M118 66 208 18 215 27 134 88z" fill="#aeb8bd"/><path d="M146 86 262 114 261 123 146 108z" fill="#aeb8bd"/>
+        <path d="M112 74 20 74 18 84 116 98z" fill="#d5dbdd"/><path d="M116 92 44 142 50 151 134 114z" fill="#d5dbdd"/>
+        <path d="M158 45 184 31 188 45 166 63zM186 96 222 104 222 116 186 113z" fill="#e2662c"/><path d="M58 74H86V93L58 89zM68 125 92 109 98 123 76 137z" fill="#e2662c"/>
+        <path d="M205 2 211 4 223 48 217 50zM262 92 268 93 276 140 270 141zM12 60 18 59 32 104 26 106zM38 126 44 125 58 174 52 176z" fill="#f0f3f3"/>
+        <path d="M138 46 156 40 172 66 156 76z" fill="#6d7a82"/><path d="M84 66 102 58 118 88 100 98z" fill="#6d7a82"/><path d="M152 80 170 76 184 104 168 110zM94 98 112 92 128 118 112 126z" fill="#56636b"/>
+        <path d="M116 58 142 52 166 92 190 168 180 174 134 110z" fill="#eef1f1"/><path d="M142 52 166 92 190 168 185 171 146 92 130 55z" fill="#b4bec3"/>
+        <path d="M128 72 146 68 158 92 144 100z" fill="#1d3b5a"/><path d="M152 112 164 107 176 144 168 148z" fill="#e2662c"/>
+      </g>
+      <g fill="#ff9d5c"><ellipse cx="146" cy="42" rx="9" ry="4" transform="rotate(-18 146 42)"/><ellipse cx="92" cy="61" rx="9" ry="4" transform="rotate(-24 92 61)"/></g>
     </g>
-    <path fill="#0b2c35" d="M-60 690Q-30 636 24 630 90 618 150 634 196 648 214 700z"/>
-    <path fill="#1c4a51" d="M-40 662Q-10 636 24 630 90 618 150 634 90 632 30 646-10 652-40 662z"/>
-    <use href="#mago" x="22" y="334" width="180" height="306"/>
-    <path fill="#0a3b47" d="M-400 612q50-18 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V900H-400z"/>
-    <path fill="#06262f" d="M-350 672q60-20 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V900H-400z"/>
-  </svg>
-  <div><h1>Mapa do tesouro</h1><p class="txt">Um tesouro com o seu nome está escondido nesta casa, e Gandalf guarda o caminho.</p></div>
+    <use href="#mago" x="8" y="338" width="176" height="299"/>
+    <!-- navio com o Jack -->
+    <g transform="translate(300 574) scale(.98)">
+      <path stroke="#06222b" stroke-width="5" d="M-50 14V-104M4 14V-136M62 8V-92M66-2l40-24"/>
+      <path fill="#12171b" d="M-74-94q24 8 48 0 8 34-2 58-22-10-46 0 8-28 0-58zM-26-126q30 10 62 0 10 34-2 62-28-10-58 0 10-32-2-62zM44-84q20 6 40 0 6 28-4 50-16-8-34 0 6-24-2-50z"/>
+      <path fill="#2f3a3e" d="M20-124q9 0 16-2 10 34-2 62l-14-4q10-26 0-56zM-40-92q8 0 14-2 8 34-2 58l-12-3q8-26 0-53z"/>
+      <path fill="#b3211b" d="M4-138q14-8 30 0-12 6 0 13-16 5-30 0z"/>
+      <use href="#jack" x="-37" y="-76" width="88" height="150"/>
+      <path fill="#06222b" d="M-84 34q-8-22-10-44l22 4q4 14 14 18H56l36-20q-2 30-22 52-60 14-136 0z"/>
+      <path fill="none" stroke="#8a5a34" stroke-width="4" d="M-60 14H58L88-4"/>
+      <path fill="#ffb13b" d="M-84 0h8v8h-8zM-48 26h7v7h-7zM-22 28h7v7h-7zM4 28h7v7H4zM30 26h7v7h-7z"/>
+    </g>
+    <path fill="#0a3b47" d="M-1500 614q50 -18 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0V2400H-1500z"/>
+    <path fill="#06262f" d="M-1500 652q50 -16 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0V2400H-1500z"/>
+  </svg></div>
   <div class="pe">
     <p class="txt" id="regras">Responda às perguntas dos guardiões, decifre as cinco charadas e procure os bilhetes com as palavras secretas.</p>
     <button id="comecar">Falar com Gandalf</button>
