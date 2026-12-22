@@ -58,8 +58,10 @@ input{width:100%;border:2px solid var(--tinta);background:#fff3d0;color:var(--ti
 #mapa{scroll-margin-top:10px}
 #mapa svg{display:block;width:100%;max-width:560px;margin:auto;height:auto}
 #seguir{display:block;margin:14px auto 0;width:min(100%,420px)}
-.rodape{text-align:center;font-size:16px}
-@media(min-width:820px){#jogo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;padding-top:40px}#papel{position:sticky;top:40px;padding:36px}.rodape{grid-column:1/-1}}
+.topo{margin-bottom:-6px}
+button.contorno{background:none;color:#ffe9ae;border:2px solid #ffe9ae;padding:8px 18px}
+button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
+@media(min-width:820px){#jogo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;padding-top:40px}#papel{position:sticky;top:40px;padding:36px}.topo{grid-column:1/-1}}
 @media(max-width:360px){#charada{font-size:19px}}
 
 #fim{align-content:center;justify-items:center;text-align:center;gap:14px;padding:32px 20px;background:radial-gradient(circle at 50% 42%,#c8791d 0,#7a3310 38%,#2a120c 78%)}
@@ -147,12 +149,14 @@ input{width:100%;border:2px solid var(--tinta);background:#fff3d0;color:var(--ti
   </svg>
   <div><h1>Mapa do tesouro</h1><p class="txt">Um tesouro com o seu nome está escondido nesta casa, e Gandalf guarda o caminho.</p></div>
   <div class="pe">
-    <p class="txt">Responda às perguntas do mago, decifre as cinco charadas e procure os bilhetes com as palavras secretas.</p>
+    <p class="txt" id="regras">Responda às perguntas do mago, decifre as cinco charadas e procure os bilhetes com as palavras secretas.</p>
     <button id="comecar">Falar com Gandalf</button>
+    <button class="leve" id="zerar" hidden>Recomeçar do início</button>
   </div>
 </section>
 
 <main id="jogo" hidden>
+  <p class="topo"><button class="contorno inicio" id="inicio1">Voltar ao início</button></p>
   <section id="papel" aria-live="polite">
     <div class="passo" id="passo"></div>
     <div class="fala" id="fala"><svg viewBox="-4 -30 208 208" aria-hidden="true"><use href="#mago" width="200" height="340"/></svg><p><b>Gandalf</b><span id="diz"></span></p></div>
@@ -213,7 +217,6 @@ input{width:100%;border:2px solid var(--tinta);background:#fff3d0;color:var(--ti
     </svg>
     <button id="seguir" hidden>Voltar a Gandalf</button>
   </section>
-  <p class="rodape"><button class="leve" id="zerar">Recomeçar do início</button></p>
 </main>
 
 <section id="fim" hidden>
@@ -233,6 +236,7 @@ input{width:100%;border:2px solid var(--tinta);background:#fff3d0;color:var(--ti
   </svg>
   <h2>O tesouro é seu!</h2>
   <p>Gandalf baixa o cajado e sorri: você respondeu às perguntas, atravessou o estreito e chegou ao fim do mapa. Pode abrir o seu presente.</p>
+  <button class="contorno inicio" id="inicio2">Voltar ao início</button>
   <button class="leve" id="rever">Ver o mapa completo</button>
 </section>
 
@@ -320,8 +324,12 @@ function papel(){
   $('msg').textContent='';$('palavra').value='';
 }
 function tela(q){for(const k of['capa','jogo','fim'])$(k).hidden=k!==q}
+function capa(){
+  $('comecar').textContent=e.n<0?'Falar com Gandalf':e.n>4?'Ver o tesouro':'Continuar a jornada';
+  $('zerar').hidden=e.n<0;$('regras').hidden=e.n>=0;tela('capa');scrollTo(0,0);
+}
 function mostra(){
-  if(e.n<0)return tela('capa');
+  if(e.n<0)return capa();
   if(e.n>4)return tela('fim');
   tela('jogo');$('papel').hidden=false;$('seguir').hidden=true;papel();mapa();
 }
@@ -331,7 +339,8 @@ function avanca(){
   $('seguir').textContent=e.n===4?'Última pergunta de Gandalf':'Voltar a Gandalf';
   mapa(true);vai($('mapa'));$('seguir').focus({preventScroll:true});
 }
-$('comecar').onclick=()=>{e.n=0;salva();mostra();scrollTo(0,0)};
+for(const b of document.querySelectorAll('.inicio'))b.onclick=()=>{capa();$('comecar').focus({preventScroll:true})};
+$('comecar').onclick=()=>{if(e.n<0){e.n=0;salva()}mostra();scrollTo(0,0)};
 $('seguir').onclick=()=>{if(e.n>4){tela('fim');scrollTo(0,0);return}mostra();scrollTo(0,0);$('opcoes').firstChild?.focus({preventScroll:true})};
 $('form').onsubmit=ev=>{
   ev.preventDefault();
