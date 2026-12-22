@@ -211,7 +211,7 @@ button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
       <!-- folhas douradas -->
       <g fill="#d99a22" stroke="#2b1a10" stroke-width="1.2"><path d="M296 382q-15-9 0-26 15 17 0 26zM330 382q-15-9 0-26 15 17 0 26z"/><path d="M296 368v23M330 368v23"/></g>
       <!-- rosa dos ventos -->
-      <g transform="translate(66 340)"><circle r="21" fill="none" stroke="#2b1a10" stroke-width="1.3"/><path d="M0-31 6-6 31 0 6 6 0 31-6 6-31 0-6-6z" fill="#f7e8bf" stroke="#2b1a10" stroke-width="1.3"/><path d="M0-31V0L6-6zM31 0H0L6 6zM0 31V0L-6 6zM-31 0H0L-6-6z" fill="#b3211b"/></g>
+      <g transform="translate(64 356)"><circle r="21" fill="none" stroke="#2b1a10" stroke-width="1.3"/><path d="M0-31 6-6 31 0 6 6 0 31-6 6-31 0-6-6z" fill="#f7e8bf" stroke="#2b1a10" stroke-width="1.3"/><path d="M0-31V0L6-6zM31 0H0L6 6zM0 31V0L-6 6zM-31 0H0L-6-6z" fill="#b3211b"/></g>
       <g id="nomes"></g>
       <g id="rotas"></g>
     </svg>
@@ -244,7 +244,7 @@ button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
 {
 /* ===== EDITE AQUI: perguntas do Gandalf (certa: 0, 1 ou 2), charadas, dicas e palavras dos bilhetes ===== */
 const PISTAS=[
- {pergunta:'Alto lá, viajante! Só passa quem conhece a Terra-média. Quem levou o Um Anel até Mordor?',
+ {pergunta:'Alto lá, viajante! Do Estreito do Kraken só sai quem conhece a Terra-média. Quem levou o Um Anel até Mordor?',
   opcoes:['Legolas','Frodo','Gimli'], certa:1,
   bravo:'Muito bem. Todo hobbit sabe que não se viaja de barriga vazia.',
   titulo:'A montanha gelada', palavra:'LEMBAS',
@@ -277,8 +277,8 @@ const PISTAS=[
 ];
 /* ===== fim da parte editável ===== */
 
-const LUGARES=[['Fangorn',200,66],['Redemoinho',164,131],['Condado',154,214],['Minas',296,212],['Tirith',296,228],['Moria',312,275],['Lothlórien',313,342],['Grande Salão',163,384],["Estreito",72,190],["do Kraken",72,206],['Portos Cinzentos',154,512],['Torre do',313,428],['Cartógrafo',313,444],['Campos de Rohan',200,558]];
-const ROTAS=['M205 535Q214 470 218 404T214 318Q222 300 240 298T226 272Q200 262 178 250','M178 250Q214 236 219 200T190 172','M190 172Q220 168 219 138T190 98Q118 84 109 130T109 300Q104 440 124 480','M124 480Q196 470 214 410T220 316Q234 296 246 318T246 400Q256 440 290 478','M290 478Q240 440 250 396T238 312Q218 300 176 330'];
+const LUGARES=[['Fangorn',200,66],['Redemoinho',164,131],['Condado',154,214],['Minas',296,212],['Tirith',296,228],['Moria',312,275],['Lothlórien',313,342],['Grande Salão',163,384],["Estreito",72,190],["do Kraken",72,206],['Partida',62,310],['Portos Cinzentos',154,512],['Torre do',313,428],['Cartógrafo',313,444],['Campos de Rohan',200,558]];
+const ROTAS=['M62 282Q100 284 101 320T101 390Q110 430 160 428 212 426 217 400T214 318Q222 300 240 298T226 272Q200 262 178 250','M178 250Q214 236 219 200T190 172','M190 172Q220 168 219 138T190 98Q122 84 112 130T112 300Q108 440 124 480','M124 480Q196 470 214 410T220 316Q234 296 246 318T246 400Q256 440 290 478','M290 478Q240 440 250 396T238 312Q218 300 176 330'];
 const FIMROTA=[[178,250],[190,172],[124,480],[290,478],[176,330]];
 const $=i=>document.getElementById(i), CH='mapa-tesouro-1';
 const limpa=s=>s.normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase();
@@ -294,7 +294,7 @@ $('moedas').innerHTML=Array.from({length:46},(_,i)=>{const x=98+(i*47)%206,y=158
 
 function mapa(anima){
   const feitas=Math.max(0,Math.min(e.n,5));
-  $('rotas').innerHTML='<circle cx="205" cy="535" r="5" fill="#b3211b"/>'+ROTAS.slice(0,feitas).map((d,i)=>{
+  $('rotas').innerHTML='<circle cx="62" cy="282" r="11" fill="none" stroke="#b3211b" stroke-width="2.5"/><circle cx="62" cy="282" r="5.5" fill="#b3211b"/>'+ROTAS.slice(0,feitas).map((d,i)=>{
     const [x,y]=FIMROTA[i];
     const marca=i===4?`<path d="M${x-14} ${y-14}l28 28m0-28l-28 28" stroke="#b3211b" stroke-width="8" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="7" fill="#b3211b" stroke="#fff3d0" stroke-width="2"/>`;
     return `<g class="${anima&&i===feitas-1?'anda':''}"><mask id="v${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="600"><path class="veu" pathLength="1" d="${d}"/></mask><path class="rota" mask="url(#v${i})" d="${d}"/>${marca}</g>`}).join('');
