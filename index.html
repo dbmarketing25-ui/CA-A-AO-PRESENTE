@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mapa do tesouro</title>
-<meta name="claude:search" content="Caça ao tesouro em português para jogar no celular dentro de casa, com Gandalf como guardião. O jogador responde a uma pergunta sobre a Terra-média, lê uma charada, encontra o bilhete escondido, digita a palavra secreta e vê o caminho avançar num mapa ilustrado até o X. Visual de mapa antigo, com navio pirata, montanha e mar. Também: treasure hunt, gincana, scavenger hunt.">
+<meta name="claude:search" content="Caça ao tesouro em português para jogar no celular dentro de casa, com Gandalf e o capitão Jack Sparrow como guias. O jogador responde a uma pergunta sobre a Terra-média ou os piratas, lê uma charada, encontra o bilhete escondido, digita a palavra secreta e vê o caminho avançar num mapa ilustrado até o X. Visual de mapa antigo, com navio pirata, montanha e mar. Também: treasure hunt, gincana, scavenger hunt.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Pirata+One&display=swap">
@@ -43,6 +43,7 @@ button.leve{background:none;color:inherit;text-decoration:underline;text-underli
 .fala p::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right:12px solid #fff3d0}
 .fala b{display:block;font-size:15px;color:var(--lacre)}
 .fala strong{display:block;font:400 31px/1.05 "Pirata One",serif}
+.jack svg{background:#e2a04a}
 .nao svg{background:#c8481b}.nao p{background:var(--tinta);color:#ffe9ae}.nao p::before{border-right-color:var(--tinta)}.nao b{color:var(--ouro)}
 .nao{animation:treme .45s}
 @keyframes treme{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
@@ -113,6 +114,37 @@ button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
     <path d="M160 226Q188 214 184 186L172 186Q176 206 146 219z" fill="#656d72"/>
     <path d="M162 176Q174 168 183 177 186 188 178 193 164 194 160 187z" fill="#e3b489" stroke="#a8764d" stroke-width="1.5"/>
   </symbol>
+  <symbol id="jack" viewBox="0 0 200 340" overflow="visible">
+    <!-- cabelo -->
+    <path d="M54 50Q34 104 42 158 54 170 66 156L134 156Q146 170 158 158 166 104 146 50z" fill="#2a1912"/>
+    <path d="M52 78Q44 118 50 156M60 84Q54 122 60 158M148 78Q156 118 150 156M140 84Q146 122 140 158" fill="none" stroke="#5b3a28" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- casaco e camisa -->
+    <path d="M-6 220Q0 156 66 140H134Q200 156 206 220z" fill="#3d3a4a"/>
+    <path d="M134 140Q200 156 206 220H140Q150 176 122 140z" fill="#292735"/>
+    <path d="M74 136 62 220H138L126 136z" fill="#efe4cb"/><path d="M84 118H116V138L100 168 84 138z" fill="#b87a4b"/>
+    <path d="M64 152 136 220H116L62 172z" fill="#6b4226"/>
+    <!-- rosto -->
+    <path d="M66 58H134Q138 102 124 122 100 146 76 122 62 102 66 58z" fill="#cf9262"/>
+    <path d="M106 58H134Q138 102 124 122 114 134 104 136 118 100 106 58z" fill="#b87a4b"/>
+    <path d="M72 82Q84 73 96 82 94 92 84 92 75 91 72 82zM104 82Q116 73 128 82 125 91 116 92 106 92 104 82z" fill="#2a1912"/>
+    <path d="M76 83Q84 78 92 83 88 88 82 88 78 87 76 83zM108 83Q116 78 124 83 122 87 118 88 112 88 108 83z" fill="#fbf4e2"/>
+    <circle cx="86" cy="83.5" r="3" fill="#2a1912"/><circle cx="118" cy="83.5" r="3" fill="#2a1912"/>
+    <path d="M71 74Q82 66 95 74M105 72Q118 63 130 71" fill="none" stroke="#2a1912" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M99 82Q94 98 95 101 101 105 107 100" fill="none" stroke="#8d5a35" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M92 118Q104 123 114 114" fill="none" stroke="#6b2a1c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M100 106Q84 102 72 116 88 116 100 111 112 116 128 116 116 102 100 106z" fill="#2a1912"/>
+    <path d="M92 126Q100 122 108 126L106 136H94z" fill="#2a1912"/>
+    <path d="M96 134Q90 148 93 162M104 134Q110 148 107 162" fill="none" stroke="#2a1912" stroke-width="4.5" stroke-linecap="round"/>
+    <g fill="#f4b52e"><circle cx="93" cy="154" r="3.5"/><circle cx="107" cy="154" r="3.5"/></g>
+    <!-- bandana -->
+    <path d="M62 46H138L136 70Q100 60 64 70z" fill="#b3211b"/><path d="M108 46H138L136 70Q122 65 110 64z" fill="#861510"/>
+    <path d="M62 68Q58 92 63 112" fill="none" stroke="#e9dcc0" stroke-width="2"/><g fill="#1f7476"><circle cx="60" cy="84" r="4"/><circle cx="61" cy="98" r="3.5"/></g><circle cx="63" cy="113" r="6" fill="#f4b52e" stroke="#8a5a10" stroke-width="1.5"/>
+    <!-- chapéu -->
+    <path d="M56 38Q62-10 100-14 138-10 144 38z" fill="#5a3a25"/><path d="M100-14Q138-10 144 38H112Q118 8 100-14z" fill="#3f2718"/>
+    <path d="M14 56Q22 12 58 10 76 32 100 34 124 32 142 10 178 12 186 56 144 40 100 52 56 40 14 56z" fill="#7a5233"/>
+    <path d="M100 34Q124 32 142 10 178 12 186 56 144 40 100 52z" fill="#5f3e26"/>
+    <path d="M58 10Q76 32 100 34 124 32 142 10" fill="none" stroke="#c49a62" stroke-width="2.5"/>
+  </symbol>
 </svg>
 
 <section id="capa">
@@ -159,7 +191,7 @@ button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
   <p class="topo"><button class="contorno inicio" id="inicio1">Voltar ao início</button></p>
   <section id="papel" aria-live="polite">
     <div class="passo" id="passo"></div>
-    <div class="fala" id="fala"><svg viewBox="-4 -30 208 208" aria-hidden="true"><use href="#mago" width="200" height="340"/></svg><p><b>Gandalf</b><span id="diz"></span></p></div>
+    <div class="fala" id="fala"><svg viewBox="-4 -30 208 208" aria-hidden="true"><use id="cara" href="#mago" width="200" height="340"/></svg><p><b id="quem">Gandalf</b><span id="diz"></span></p></div>
     <div id="opcoes"></div>
     <div id="enigma">
     <h2 id="titulo" tabindex="-1"></h2>
@@ -235,14 +267,14 @@ button.contorno:hover{background:#ffe9ae;color:var(--tinta)}
     <path d="M178 166h44v36q-22 18-44 0z" fill="#f4b52e" stroke="#7a4524" stroke-width="3"/><path d="M200 178a6 6 0 0 1 3 11l3 10h-12l3-10a6 6 0 0 1 3-11z" fill="#2a120c"/>
   </svg>
   <h2>O tesouro é seu!</h2>
-  <p>Gandalf baixa o cajado e sorri: você respondeu às perguntas, atravessou o estreito e chegou ao fim do mapa. Pode abrir o seu presente.</p>
+  <p>Gandalf baixa o cajado, Jack Sparrow tira o chapéu: você respondeu às perguntas, atravessou o estreito e chegou ao fim do mapa. Pode abrir o seu presente.</p>
   <button class="contorno inicio" id="inicio2">Voltar ao início</button>
   <button class="leve" id="rever">Ver o mapa completo</button>
 </section>
 
 <script>
 {
-/* ===== EDITE AQUI: perguntas do Gandalf (certa: 0, 1 ou 2), charadas, dicas e palavras dos bilhetes ===== */
+/* ===== EDITE AQUI: perguntas (certa: 0, 1 ou 2; quem:'jack' troca o Gandalf pelo Jack), charadas, dicas e palavras dos bilhetes ===== */
 const PISTAS=[
  {pergunta:'Alto lá, viajante! Do Estreito do Kraken só sai quem conhece a Terra-média. Quem levou o Um Anel até Mordor?',
   opcoes:['Legolas','Frodo','Gimli'], certa:1,
@@ -250,19 +282,19 @@ const PISTAS=[
   titulo:'A montanha gelada', palavra:'LEMBAS',
   charada:'Toda jornada pede um bom farnel.\nProcure a montanha que nunca vê o céu:\npor dentro é inverno o ano inteiro,\ne nela mora o almoço do aventureiro.',
   dica:'É o lugar mais frio da casa e fica na cozinha.'},
- {pergunta:'Você voltou, e com lembas! Diga-me: que palavra abre as portas de Moria?',
-  opcoes:['Tesouro','Dragão','Amigo'], certa:2,
-  bravo:'Isso mesmo, amigo. Agora cuidado com as águas que giram.',
+ {pergunta:'Pão de elfo? Eu esperava rum. Capitão Jack Sparrow, às ordens! O mago não entende de mar, então eu assumo o leme. Qual é o nome do meu navio?',
+  quem:'jack', opcoes:['Holandês Voador','Pérola Negra','Vingança da Rainha Ana'], certa:1,
+  bravo:'Pérola Negra, o mais veloz dos sete mares! Agora encare aquele redemoinho. Savvy?',
   titulo:'O redemoinho', palavra:'KRAKEN',
   charada:'Há um redemoinho preso numa caixa.\nEngole camisa, calça e faixa,\ngira e espuma feito mar bravio,\ne devolve tudo limpo, torcido e frio.',
-  dica:'Ele só trabalha com sabão. Procure na área de serviço.'},
- {pergunta:'O Kraken não pegou você. Quantos membros tinha a Sociedade do Anel?',
-  opcoes:['Nove','Sete','Doze'], certa:0,
-  bravo:'Nove, contando este velho mago. Siga para o porto.',
+  dica:'Palavra de capitão: esse mar cabe numa caixa, só navega com sabão e fica na área de serviço. Savvy?'},
+ {pergunta:'Escapou do Kraken? Eu também. Mais ou menos. Diga lá, marujo: quem dava ordens àquele bicho?',
+  quem:'jack', opcoes:['Barbossa','Will Turner','Davy Jones'], certa:2,
+  bravo:'Davy Jones, com tentáculos na barba e tudo. Agora rumo ao porto, antes que alguém roube o meu navio. De novo.',
   titulo:'O porto', palavra:'BÚSSOLA',
   charada:'Siga o estreito até encontrar o cais\nonde o navio de rodas descansa em paz.\nNão tem vela, nem remo, nem maré:\nquem desembarca ali segue a pé.',
-  dica:'É onde o carro fica guardado.'},
- {pergunta:'A bússola aponta para o caminho certo. Que espada Bilbo deu a Frodo?',
+  dica:'Já tentei: esse navio não flutua. Tem motor, buzina e quatro rodas. Procure onde o carro fica guardado.'},
+ {pergunta:'Vejo que você sobreviveu ao pirata e ainda trouxe a bússola dele. Que espada Bilbo deu a Frodo?',
   opcoes:['Andúril','Ferroada','Glamdring'], certa:1,
   bravo:'Ferroada! Ela brilha quando há orcs por perto. Suba à torre.',
   titulo:'A torre do cartógrafo', palavra:'DRAGÃO',
@@ -299,9 +331,12 @@ function mapa(anima){
     const marca=i===4?`<path d="M${x-14} ${y-14}l28 28m0-28l-28 28" stroke="#b3211b" stroke-width="8" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="7" fill="#b3211b" stroke="#fff3d0" stroke-width="2"/>`;
     return `<g class="${anima&&i===feitas-1?'anda':''}"><mask id="v${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="600"><path class="veu" pathLength="1" d="${d}"/></mask><path class="rota" mask="url(#v${i})" d="${d}"/>${marca}</g>`}).join('');
 }
+const ERROU={mago:'You shall not pass!',jack:'Why is the rum gone?!'},NOME={mago:'Gandalf',jack:'Capitão Jack Sparrow'};
+const guia=()=>PISTAS[Math.min(e.n,4)].quem||'mago';
 function fala(t,nao){
+  const q=guia();$('cara').setAttribute('href','#'+q);$('quem').textContent=NOME[q];$('fala').classList.toggle('jack',q==='jack');
   $('fala').classList.remove('nao');
-  if(nao){void $('fala').offsetWidth;$('fala').classList.add('nao');const b=document.createElement('strong');b.textContent='You shall not pass!';$('diz').replaceChildren(b,t)}
+  if(nao){void $('fala').offsetWidth;$('fala').classList.add('nao');const b=document.createElement('strong');b.textContent=ERROU[guia()];$('diz').replaceChildren(b,t)}
   else $('diz').textContent=t;
 }
 function pergunta(p){
@@ -336,7 +371,7 @@ function mostra(){
 function avanca(){
   e={...novo(),n:e.n+1};salva();
   $('papel').hidden=true;$('seguir').hidden=false;
-  $('seguir').textContent=e.n===4?'Última pergunta de Gandalf':'Voltar a Gandalf';
+  $('seguir').textContent=['','Quem vem aí? Um pirata!','Seguir com Jack Sparrow','Voltar a Gandalf','Última pergunta de Gandalf'][e.n];
   mapa(true);vai($('mapa'));$('seguir').focus({preventScroll:true});
 }
 for(const b of document.querySelectorAll('.inicio'))b.onclick=()=>{capa();$('comecar').focus({preventScroll:true})};
